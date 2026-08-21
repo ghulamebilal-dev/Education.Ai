@@ -1,0 +1,62 @@
+[
+  {
+    "id": "res-001",
+    "title": "FastAPI & Microservices Architecture Masterclass",
+    "category": "Python & Backend",
+    "difficulty": "Intermediate",
+    "topics": ["FastAPI", "Python OOP", "Pydantic", "Microservices", "Docker"],
+    "duration_hours": 12,
+    "url": "https://fastapi.tiangolo.com/tutorial/",
+    "description": "Learn to design production-ready microservices communicating over REST APIs with strict Pydantic validation and OOP design."
+  },
+  {
+    "id": "res-002",
+    "title": "Modern React 18 & Full-Stack MERN Development",
+    "category": "Web Development",
+    "difficulty": "Beginner to Intermediate",
+    "topics": ["React", "Hooks", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
+    "duration_hours": 20,
+    "url": "https://react.dev/learn",
+    "description": "Comprehensive guide to building modern responsive single page applications with React 18, Tailwind CSS, and secure Express JWT backends."
+  },
+  {
+    "id": "res-003",
+    "title": "Complete Docker, Kubernetes & Terraform DevOps Bootcamp",
+    "category": "DevOps",
+    "difficulty": "Intermediate to Advanced",
+    "topics": ["Docker", "Kubernetes", "Terraform", "CI/CD", "Linux Shell"],
+    "duration_hours": 18,
+    "url": "https://kubernetes.io/docs/tutorials/",
+    "description": "Master containerization, Kubernetes multi-tier deployments, cluster services, and Terraform Infrastructure as Code."
+  },
+  {
+    "id": "res-004",
+    "title": "Retrieval-Augmented Generation (RAG) & Agentic AI Systems",
+    "category": "Artificial Intelligence",
+    "difficulty": "Advanced",
+    "topics": ["RAG", "Agentic AI", "Vector Databases", "LangChain", "Gemini API", "Prompt Engineering"],
+    "duration_hours": 15,
+    "url": "https://ai.google.dev/docs",
+    "description": "Build intelligent autonomous agents with multi-tool capabilities and grounded knowledge base retrieval."
+  },
+  {
+    "id": "res-005",
+    "title": "Git & GitHub Team Workflows and Open Source Contribution",
+    "category": "Fundamentals",
+    "difficulty": "Beginner",
+    "topics": ["Git", "GitHub", "Branching", "Pull Requests", "Code Review"],
+    "duration_hours": 6,
+    "url": "https://git-scm.com/doc",
+    "description": "Learn professional Git branching strategies, pull requests, commit conventions, and open source collaboration."
+  },
+  {
+    "id": "res-006",
+    "title": "Database Architecture & Optimization (SQL & NoSQL)",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "topics": ["MongoDB", "PostgreSQL", "Mongoose", "Indexing", "Data Modeling"],
+    "duration_hours": 10,
+    "url": "https://www.mongodb.com/docs/",
+    "description": "Deep dive into schema modeling, aggregation pipelines, transaction handling, and performance optimization."
+  }
+]

@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-service-deployment
+  namespace: skillforge
+  labels:
+    app: ai-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-service
+  template:
+    metadata:
+      labels:
+        app: ai-service
+    spec:
+      containers:
+      - name: ai-service
+        image: skillforge/ai-service:1.0.0
+        ports:
+        - containerPort: 5003
+        envFrom:
+        - configMapRef:
+            name: skillforge-config
+        - secretRef:
+            name: skillforge-secrets
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5003
+          initialDelaySeconds: 15
+        resources:
+          limits:
+            cpu: "800m"
+            memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-service
+  namespace: skillforge
+spec:
+  selector:
+    app: ai-service
+  ports:
+  - port: 5003
+    targetPort: 5003

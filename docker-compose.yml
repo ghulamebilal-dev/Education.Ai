@@ -1,0 +1,122 @@
+version: '3.8'
+
+services:
+  # 1. MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: skillforge-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - skillforge-network
+
+  # 2. Python OOP Microservice
+  python-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+    container_name: skillforge-python-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    networks:
+      - skillforge-network
+
+  # 3. AI, RAG & Agent Microservice
+  ai-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ai
+    container_name: skillforge-ai-service
+    restart: unless-stopped
+    environment:
+      - PYTHON_SERVICE_URL=http://python-service:8000
+    ports:
+      - "5003:5003"
+    depends_on:
+      - python-service
+    networks:
+      - skillforge-network
+
+  # 4. Auth Microservice
+  auth-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.auth
+    container_name: skillforge-auth-service
+    restart: unless-stopped
+    environment:
+      - PORT=5001
+      - MONGO_URI=mongodb://mongodb:27017/skillforge
+      - JWT_SECRET=skillforge-super-secret-key-2026
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongodb
+    networks:
+      - skillforge-network
+
+  # 5. Core Microservice
+  core-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.core
+    container_name: skillforge-core-service
+    restart: unless-stopped
+    environment:
+      - PORT=5002
+      - MONGO_URI=mongodb://mongodb:27017/skillforge
+    ports:
+      - "5002:5002"
+    depends_on:
+      - mongodb
+    networks:
+      - skillforge-network
+
+  # 6. Central API Gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.gateway
+    container_name: skillforge-api-gateway
+    restart: unless-stopped
+    environment:
+      - PORT=5000
+      - AUTH_SERVICE_URL=http://auth-service:5001
+      - CORE_SERVICE_URL=http://core-service:5002
+      - AI_SERVICE_URL=http://ai-service:5003
+      - PYTHON_SERVICE_URL=http://python-service:8000
+    ports:
+      - "5000:5000"
+    depends_on:
+      - auth-service
+      - core-service
+      - ai-service
+      - python-service
+    networks:
+      - skillforge-network
+
+  # 7. Frontend Client
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: skillforge-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - skillforge-network
+
+networks:
+  skillforge-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+    driver: local
